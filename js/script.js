@@ -279,6 +279,11 @@ window.addEventListener('resize', () => {
 
 document.getElementById('main-form').addEventListener('submit', e => {
     e.preventDefault();
+    if (!e.currentTarget.checkValidity()) {
+        e.currentTarget.reportValidity();
+        return;
+    }
+
     const toast = document.getElementById('toast');
     toast.classList.remove('hidden');
     setTimeout(() => toast.classList.add('hidden'), 4000);
