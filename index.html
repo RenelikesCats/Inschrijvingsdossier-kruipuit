@@ -6,6 +6,7 @@
     <title>Inschrijvingsfiche – GO! Basisschool De Kruipuit</title>
     <script src="js/rijksreg.js" defer></script>
     <script src="js/script.js" defer></script>
+    <script src="js/session.js" defer></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/cleave.js/1.6.0/cleave.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap"
@@ -37,6 +38,13 @@
         <div id="progress-bar" class="h-full rounded-full" style="width:0%;background:var(--sage)"></div>
     </div>
 </div>
+<div class="max-w-4xl mx-auto px-4 mt-2 flex flex-wrap items-center justify-between gap-2 text-xs no-print">
+    <span id="save-status" class="text-green-800">Wijzigingen worden automatisch op dit apparaat bewaard.</span>
+    <button type="button" id="restart-session"
+            class="rounded-lg border border-red-300 px-3 py-1.5 text-red-700 hover:bg-red-50">
+        Opnieuw beginnen
+    </button>
+</div>
 
 <!-- ───── TABS ───── -->
 <div class="max-w-4xl mx-auto px-4 mt-6">
@@ -50,7 +58,7 @@
         </button>
     </nav>
 
-    <form id="main-form" novalidate>
+    <form id="main-form" autocomplete="off" novalidate>
 
         <!-- ══════════════════════════════════════
              TAB 1 – Verklaring ouders

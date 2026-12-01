@@ -97,7 +97,6 @@ function updateProgress() {
     document.getElementById('progress-bar').style.width = pct + '%';
     document.getElementById('progress-pct').textContent = pct + '%';
 }
-document.getElementById('main-form').addEventListener('input', updateProgress);
 
 // ──────────────────────────────────────
 // SET CURRENT YEAR IN HEADER
@@ -119,7 +118,7 @@ const allSigIds = [
 
 // Ensure state object exists
 function ensureState(id) {
-    if (!sigStates[id]) sigStates[id] = { drawing:false, lastX:0, lastY:0, isEmpty:true, snapshot:null };
+    if (!sigStates[id]) sigStates[id] = { drawing:false, lastX:0, lastY:0, isEmpty:true, snapshot:null, restored:false, pendingRestore:false };
     return sigStates[id];
 }
 
@@ -134,7 +133,7 @@ function sizeCanvas(canvas) {
     const id    = canvas.id;
     const state = ensureState(id);
     const rect  = canvas.getBoundingClientRect();
-    if (rect.width === 0) return; // not visible yet
+    if (rect.width === 0) return;
     const dpr = window.devicePixelRatio || 1;
     // Save drawing before resize
     if (!state.isEmpty) state.snapshot = canvas.toDataURL();
@@ -165,6 +164,8 @@ function markSigned(id) {
     const state  = sigStates[id];
     if (!state || !state.isEmpty) return;
     state.isEmpty = false;
+    state.restored = true;
+    state.pendingRestore = false;
     canvas.classList.remove('empty');
     canvas.classList.add('signed');
     const ph = document.getElementById(id + '_ph');
@@ -173,16 +174,58 @@ function markSigned(id) {
     if (badge) badge.classList.add('visible');
 }
 
+function restoreSignature(canvas, state) {
+    const signature = savedSignatures[canvas.id];
+    if (!signature || state.restored || state.pendingRestore || canvas.getBoundingClientRect().width === 0) return;
+
+    const image = new Image();
+    image.onload = () => {
+        if (!state.pendingRestore) return;
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width === 0) {
+            state.pendingRestore = false;
+            return;
+        }
+        const ctx = canvas.getContext('2d');
+        applyCtxStyle(ctx);
+        ctx.drawImage(image, 0, 0, rect.width, rect.height);
+        state.isEmpty = false;
+        state.snapshot = canvas.toDataURL();
+        state.restored = true;
+        state.pendingRestore = false;
+        canvas.classList.remove('empty');
+        canvas.classList.add('signed');
+        const placeholder = document.getElementById(canvas.id + '_ph');
+        if (placeholder) placeholder.style.display = 'none';
+        const badge = document.getElementById(canvas.id + '_badge');
+        if (badge) badge.classList.add('visible');
+    };
+    image.onerror = () => {
+        state.pendingRestore = false;
+        showSaveStatus('Een eerder bewaarde handtekening kon niet worden hersteld.', true);
+    };
+    image.src = signature;
+    state.pendingRestore = true;
+}
+
 function initSig(canvasId) {
     const canvas = document.getElementById(canvasId);
     if (!canvas) return;
 
     sizeCanvas(canvas);
+    const state = ensureState(canvasId);
+    restoreSignature(canvas, state);
 
     if (canvas._sigListened) return;
     canvas._sigListened = true;
 
-    const state = ensureState(canvasId);
+    const finishDrawing = () => {
+        state.drawing = false;
+        if (!state.isEmpty) {
+            state.snapshot = canvas.toDataURL();
+            saveForm();
+        }
+    };
 
     canvas.addEventListener('mousedown', e => {
         e.preventDefault();
@@ -212,8 +255,8 @@ function initSig(canvasId) {
         markSigned(canvasId);
     });
 
-    canvas.addEventListener('mouseup',    () => { state.drawing = false; });
-    canvas.addEventListener('mouseleave', () => { state.drawing = false; });
+    canvas.addEventListener('mouseup', finishDrawing);
+    canvas.addEventListener('mouseleave', finishDrawing);
 
     canvas.addEventListener('touchstart', e => {
         e.preventDefault();
@@ -242,7 +285,7 @@ function initSig(canvasId) {
         markSigned(canvasId);
     }, { passive: false });
 
-    canvas.addEventListener('touchend', () => { state.drawing = false; });
+    canvas.addEventListener('touchend', finishDrawing);
 }
 
 function clearSig(canvasId) {
@@ -251,6 +294,9 @@ function clearSig(canvasId) {
     const state = ensureState(canvasId);
     state.isEmpty  = true;
     state.snapshot = null;
+    state.restored = true;
+    state.pendingRestore = false;
+    delete savedSignatures[canvasId];
     const dpr  = window.devicePixelRatio || 1;
     canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
     canvas.classList.remove('signed');
@@ -259,6 +305,7 @@ function clearSig(canvasId) {
     if (ph) ph.style.display = '';
     const badge = document.getElementById(canvasId + '_badge');
     if (badge) badge.classList.remove('visible');
+    saveForm();
 }
 
 window.addEventListener('load', () => allSigIds.forEach(initSig));
