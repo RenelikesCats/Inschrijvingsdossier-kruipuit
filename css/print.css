@@ -1,0 +1,279 @@
+@media print {
+    @page {
+        size: A4;
+        margin: 12mm;
+    }
+
+    *,
+    *::before,
+    *::after {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    html,
+    body,
+    main,
+    .max-w-4xl,
+    #main-form {
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+    }
+
+    #tabs-nav,
+    .no-print,
+    .sig-actions,
+    .sig-placeholder,
+    .sig-btn,
+    .sig-badge,
+    .progress,
+    .leaf-deco {
+        display: none !important;
+    }
+
+    body {
+        background: #fff !important;
+        color: #17251d !important;
+        font-size: 9.5pt;
+        line-height: 1.35;
+        margin: 0;
+        padding: 0;
+    }
+
+    .school-header {
+        background: #fff !important;
+        border-bottom: 1px solid #cbd8cf;
+        padding: 0 0 4mm !important;
+        overflow: visible !important;
+        break-inside: avoid;
+    }
+
+    .school-header::after {
+        display: none;
+    }
+
+    .school-header img {
+        height: 18mm !important;
+        max-width: 45%;
+        object-fit: contain;
+        object-position: left center;
+        width: auto !important;
+        margin: 0 !important;
+    }
+
+    .school-header .max-w-4xl {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8mm;
+        margin: 0 !important;
+    }
+
+    .school-header .flex {
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 1mm !important;
+        margin: 0 !important;
+        text-align: right;
+        color: var(--forest);
+    }
+
+    .school-header .flex span:first-child {
+        font-family: 'Source Sans 3', sans-serif;
+        font-size: 13pt;
+        font-weight: 700;
+    }
+
+    .school-header #hdr-jaar {
+        color: #4a6355;
+        font-size: 8pt;
+        letter-spacing: .04em;
+        opacity: 1;
+    }
+
+    .max-w-4xl {
+        max-width: none !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+
+    .tab-pane {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        page-break-after: auto !important;
+        break-after: auto !important;
+    }
+
+    #tab2,
+    #tab3,
+    #tab4,
+    #tab5,
+    #tab6,
+    #tab7 {
+        break-before: page;
+        page-break-before: always;
+    }
+
+    .card {
+        box-shadow: none !important;
+        background: #fff !important;
+        border: 1px solid #cbd8cf !important;
+        border-radius: 5px !important;
+        padding: 3mm 4mm !important;
+        margin: 0 0 3mm !important;
+        break-inside: avoid-page;
+        page-break-inside: avoid;
+    }
+
+    #tab5 > .card,
+    #tab7 > .card {
+        break-inside: auto;
+        page-break-inside: auto;
+    }
+
+    .section-title {
+        font-size: 9pt !important;
+        color: var(--moss) !important;
+        margin-bottom: 2mm !important;
+        break-after: avoid-page;
+        page-break-after: avoid;
+    }
+
+    .section-title::before {
+        background: var(--gold) !important;
+    }
+
+    .bg-amber-50,
+    .bg-green-50,
+    .bg-blue-50 {
+        break-inside: avoid-page;
+        page-break-inside: avoid;
+    }
+
+    .grid {
+        display: grid !important;
+        align-items: end;
+        column-gap: 5mm !important;
+        row-gap: 2.5mm !important;
+    }
+
+    .grid.grid-cols-1 {
+        grid-template-columns: 1fr !important;
+    }
+
+    .grid.grid-cols-1.sm\:grid-cols-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    .gap-4,
+    .gap-6 {
+        gap: 2.5mm !important;
+    }
+
+    input[type=text],
+    input[type=date],
+    input[type=email],
+    input[type=tel],
+    textarea,
+    select {
+        min-width: 0 !important;
+        border: 0 !important;
+        border-bottom: 1px solid #809889 !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        padding: 1mm 0 !important;
+        font: inherit !important;
+        color: var(--forest) !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+        color: transparent !important;
+    }
+
+    textarea {
+        min-height: 12mm !important;
+        resize: none !important;
+    }
+
+    label {
+        font-size: 8pt !important;
+        color: var(--moss) !important;
+        font-weight: 600 !important;
+        margin-bottom: 0 !important;
+    }
+
+    .check-row {
+        display: flex !important;
+        align-items: flex-start !important;
+        gap: 2mm !important;
+        margin: 1.5mm 0 !important;
+        break-inside: avoid;
+    }
+
+    .check-row input[type=checkbox],
+    .check-row input[type=radio] {
+        width: 4mm !important;
+        height: 4mm !important;
+        margin: 0.5mm 0 0 !important;
+    }
+
+    .check-row label {
+        font-size: 8.5pt !important;
+        color: #2d3f35 !important;
+        font-weight: 400 !important;
+    }
+
+    .sig-canvas {
+        height: 18mm !important;
+        border: 1px solid #809889 !important;
+        border-radius: 3px !important;
+        background: #fff !important;
+    }
+
+    .tab-pane::before {
+        display: block !important;
+        font-family: 'Playfair Display', serif;
+        font-size: 15pt;
+        font-weight: 700;
+        color: #1a3a2a !important;
+        border-bottom: 2px solid var(--gold);
+        padding-bottom: 2mm;
+        margin: 0 0 4mm;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        break-after: avoid-page;
+        page-break-after: avoid;
+    }
+
+    .sm\:col-span-2 {
+        grid-column: span 2 !important;
+    }
+
+    .mt-6,
+    .mt-4,
+    .mt-3 {
+        margin-top: 2mm !important;
+    }
+
+    .mb-5,
+    .mb-4 {
+        margin-bottom: 2mm !important;
+    }
+
+    #tab1::before { content: "1 · Verklaring ouders"; }
+    #tab2::before { content: "2 · Inschrijvingsfiche"; }
+    #tab3::before { content: "3 · Medische fiche"; }
+    #tab4::before { content: "4 · Buitenschoolse opvang"; }
+    #tab5::before { content: "5 · Factuur & Beeldmateriaal"; }
+    #tab6::before { content: "6 · Levensbeschouwing"; }
+    #tab7::before { content: "7 · Achtergrond kind"; }
+}

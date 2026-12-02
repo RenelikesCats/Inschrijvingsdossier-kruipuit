@@ -18,7 +18,7 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
 // ──────────────────────────────────────
 const syncMap = {
     // Naam kind
-    naam_kind: ['f2_naam_kind', 'med_naam', 'opv_naam', 'fac_naam_kind', 'beeld_naam_kind'],
+    naam_kind: ['f2_naam_kind', 'med_naam', 'opv_naam', 'fac_naam_kind', 'beeld_naam_kind', 'lev_naam_kind', 'gok_naam_kind'],
     // Geboortedatum
     geboortedatum: ['f2_geboortedatum', 'opv_geboortedatum'],
     // Geboorteplaats
@@ -28,7 +28,9 @@ const syncMap = {
     // Naam ouder
     naam_ouder: ['f2_naam_ouder', 'med_ouder_naam', 'fac_naam_ouder', 'beeld_naam_ouder'],
     // Klas
-    klas: ['med_klas', 'opv_klas', 'fac_klas'],
+    klas: ['med_klas', 'opv_klas', 'fac_klas', 'gok_klas'],
+    // Rijksregisternummer leerling
+    rijksregister_kind: ['lev_rijksregister'],
     // Adres
     adres: ['opv_adres'],
     // Huisdokter
@@ -81,29 +83,35 @@ Object.keys(syncMap).forEach(sid => {
 // ──────────────────────────────────────
 // PROGRESS BAR
 // ──────────────────────────────────────
-const requiredIds = [
-    'naam_kind','geboortedatum','naam_ouder',
-    'adres','klas','email_ouders',
-    'naam_ouder1','naam_ouder2','tel_ouder1','tel_ouder2',
-    'huisdokter','rijksregister_kind'
-];
-
 function updateProgress() {
-    const filled = requiredIds.filter(id => {
-        const el = document.getElementById(id);
-        return el && el.value.trim() !== '';
+    const fields = [...document.querySelectorAll('#main-form input:not([type=checkbox]):not([type=radio]), #main-form select, #main-form textarea')];
+    const radioGroups = new Map();
+    document.querySelectorAll('#main-form input[type=radio]').forEach(field => {
+        radioGroups.set(field.name, (radioGroups.get(field.name) || false) || field.checked);
+    });
+    const filledFields = fields.filter(field => field.value.trim() !== '').length;
+    const defaultFields = fields.filter(field => (field.defaultValue || '').trim() !== '').length;
+    const filledGroups = [...radioGroups.values()].filter(Boolean).length;
+    const signed = allSigIds.filter(id => {
+        const state = sigStates[id];
+        return (state && !state.isEmpty) || Boolean(savedSignatures[id]);
     }).length;
-    const pct = Math.round((filled / requiredIds.length) * 100);
-    document.getElementById('progress-bar').style.width = pct + '%';
+    // Prefilled fields are the starting point, but must still be filled to reach 100%.
+    const total = fields.length + radioGroups.size + allSigIds.length - defaultFields;
+    const completed = Math.max(0, filledFields + filledGroups + signed - defaultFields);
+    const pct = total ? Math.floor((completed / total) * 100) : 0;
+    const bar = document.getElementById('progress-bar');
+    bar.style.width = pct + '%';
+    bar.setAttribute('aria-valuenow', pct);
     document.getElementById('progress-pct').textContent = pct + '%';
 }
 
 // ──────────────────────────────────────
 // SET CURRENT YEAR IN HEADER
 // ──────────────────────────────────────
-const y = new Date().getFullYear();
-document.getElementById('hdr-jaar').textContent = 'Schooljaar ' + y + '–' + (y+1);
-document.getElementById('schooljaar').placeholder = y + '-' + (y+1);
+const schooljaar = new Date().getFullYear();
+document.getElementById('hdr-jaar').textContent = 'Schooljaar ' + schooljaar + '–' + (schooljaar + 1);
+document.getElementById('schooljaar').placeholder = schooljaar + '-' + (schooljaar + 1);
 
 // ──────────────────────────────────────
 // SIGNATURE PAD  (robust rewrite)
@@ -113,7 +121,7 @@ const sigStates = {}; // canvasId → { drawing, lastX, lastY, isEmpty, snapshot
 const allSigIds = [
     'sig_tab1', 'sig_tab2',
     'sig_tab3_ouder',
-    'sig_tab5_fac', 'sig_tab5_beeld'
+    'sig_tab5_fac', 'sig_tab5_beeld', 'sig_tab6', 'sig_tab7'
 ];
 
 // Ensure state object exists
@@ -172,6 +180,7 @@ function markSigned(id) {
     if (ph) ph.style.display = 'none';
     const badge = document.getElementById(id + '_badge');
     if (badge) badge.classList.add('visible');
+    updateProgress();
 }
 
 function restoreSignature(canvas, state) {
@@ -305,6 +314,7 @@ function clearSig(canvasId) {
     if (ph) ph.style.display = '';
     const badge = document.getElementById(canvasId + '_badge');
     if (badge) badge.classList.remove('visible');
+    updateProgress();
     saveForm();
 }
 

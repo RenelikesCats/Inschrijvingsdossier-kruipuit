@@ -28,6 +28,16 @@ function restoreForm() {
                 field.value = value;
             }
         });
+        [
+            ['naam_kind', 'lev_naam_kind'],
+            ['naam_kind', 'gok_naam_kind'],
+            ['klas', 'gok_klas'],
+            ['rijksregister_kind', 'lev_rijksregister']
+        ].forEach(([source, target]) => {
+            if (!(target in (session.fields || {}))) {
+                document.getElementById(target).value = document.getElementById(source).value;
+            }
+        });
         savedSignatures = session.signatures || {};
         showSaveStatus('Eerdere sessie hersteld. Wijzigingen worden automatisch bewaard.');
     } catch (error) {
@@ -68,7 +78,10 @@ form.addEventListener('input', () => {
     updateProgress();
     saveForm();
 });
-form.addEventListener('change', saveForm);
+form.addEventListener('change', () => {
+    updateProgress();
+    saveForm();
+});
 document.getElementById('restart-session').addEventListener('click', () => {
     if (!window.confirm('Weet u zeker dat u opnieuw wilt beginnen? Alle ingevulde gegevens en handtekeningen worden gewist.')) {
         return;
