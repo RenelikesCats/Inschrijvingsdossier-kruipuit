@@ -20,11 +20,15 @@
 <header class="school-header">
     <span class="leaf-deco">🌿</span>
     <div class="max-w-4xl mx-auto">
-        <img src="logo.png" alt="GO! Basisschool De Kruipuit" class="h-24 mb-6" />
+        <div class="school-identity">
+            <img src="logo.png" alt="GO! Basisschool De Kruipuit" class="h-24" />
+            <p class="school-address">Kruipuit 19A, 9991 Adegem</p>
+        </div>
 
         <div class="mt-4 mb-4 flex gap-6 text-sm text-black-100">
             <span>📋 Inschrijvingsdossier</span>
             <span id="hdr-jaar" class="opacity-70"></span>
+            <span id="hdr-stamboeknummer">Stamboeknummer: —</span>
         </div>
     </div>
 </header>
@@ -56,10 +60,8 @@
         <button class="tab-btn px-4 py-2.5 text-sm whitespace-nowrap" data-tab="tab2">2 · Inschrijvingsfiche</button>
         <button class="tab-btn px-4 py-2.5 text-sm whitespace-nowrap" data-tab="tab3">3 · Medische fiche</button>
         <button class="tab-btn px-4 py-2.5 text-sm whitespace-nowrap" data-tab="tab4">4 · Buitenschoolse opvang</button>
-        <button class="tab-btn px-4 py-2.5 text-sm whitespace-nowrap" data-tab="tab5">5 · Factuur &amp; Beeldmateriaal
-        </button>
-        <button class="tab-btn px-4 py-2.5 text-sm whitespace-nowrap" data-tab="tab6">6 · Levensbeschouwing</button>
-        <button class="tab-btn px-4 py-2.5 text-sm whitespace-nowrap" data-tab="tab7">7 · Achtergrond kind</button>
+        <button class="tab-btn px-4 py-2.5 text-sm whitespace-nowrap" data-tab="tab5">5 · Beeldmateriaal</button>
+        <button class="tab-btn px-4 py-2.5 text-sm whitespace-nowrap" data-tab="tab6">6 · Factuur</button>
     </nav>
 
     <form id="main-form" autocomplete="off" novalidate>
@@ -160,6 +162,10 @@
             <div class="card">
                 <div class="section-title">Gegevens kind</div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="stamboeknummer">Stamboeknummer</label>
+                        <input type="text" id="stamboeknummer" name="stamboeknummer"/>
+                    </div>
                     <div>
                         <label>Naam kind</label>
                         <input type="text" id="f2_naam_kind" name="f2_naam_kind" placeholder="Automatisch ingevuld"/>
@@ -509,54 +515,9 @@
         </div>
 
         <!-- ══════════════════════════════════════
-             TAB 5 – Factuur & Beeldmateriaal
+             TAB 5 – Beeldmateriaal
         ══════════════════════════════════════ -->
         <div class="tab-pane" id="tab5">
-
-            <!-- Factuur strookje -->
-            <div class="card">
-                <div class="section-title">Elektronische factuur</div>
-                <p class="text-sm text-gray-600 mb-4">Vanaf heden sturen we maandelijkse facturen per elektronische
-                    post. We vragen uw toestemming hiervoor.</p>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label>Ouder van (naam kind)</label>
-                        <input type="text" id="fac_naam_kind" name="fac_naam_kind" placeholder="Automatisch ingevuld"/>
-                    </div>
-                    <div>
-                        <label>Klas</label>
-                        <input type="text" id="fac_klas" name="fac_klas" placeholder="Automatisch ingevuld"/>
-                    </div>
-                    <div class="sm:col-span-2">
-                        <label>E-mailadres voor facturen</label>
-                        <input type="email" id="fac_email" name="fac_email" placeholder="Automatisch ingevuld"/>
-                    </div>
-                </div>
-                <div class="check-row mt-3">
-                    <input type="checkbox" id="akkoord_factuur" name="akkoord_factuur"/>
-                    <label for="akkoord_factuur">Ik ga akkoord dat ik alle facturen uitsluitend per elektronische post
-                        ontvang. Ik weet dat ik deze toestemming steeds kan wijzigen via <a
-                                href="mailto:secretariaat@schoolkruipuit.be" class="underline text-green-700">secretariaat@schoolkruipuit.be</a>.</label>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
-                    <div>
-                        <label>Naam</label>
-                        <input type="text" id="fac_naam_ouder" name="fac_naam_ouder"
-                               placeholder="Automatisch ingevuld"/>
-                    </div>
-                    <div>
-                        <label>Handtekening</label>
-                        <div class="sig-wrap">
-                            <canvas class="sig-canvas empty" id="sig_tab5_fac" data-sig="sig_tab5_fac"></canvas>
-                            <span class="sig-placeholder" id="sig_tab5_fac_ph">✍ Teken hier</span>
-                        </div>
-                        <div class="sig-actions">
-                            <button type="button" class="sig-btn" onclick="clearSig('sig_tab5_fac')">✕ Wissen</button>
-                            <span class="sig-badge" id="sig_tab5_fac_badge">✓ Ondertekend</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
 
             <!-- Beeldmateriaal -->
             <div class="card">
@@ -659,7 +620,7 @@
                 </div>
             </div>
 
-            <div class="flex flex-col sm:flex-row justify-between gap-3 no-print">
+            <div class="flex justify-between no-print">
                 <button type="button" onclick="switchTab('tab4')"
                         class="px-6 py-2.5 rounded-lg border border-green-700 text-green-800 text-sm font-medium">←
                     Vorige
@@ -671,6 +632,73 @@
             </div>
         </div>
 
+        <!-- ══════════════════════════════════════
+             TAB 6 – Factuur
+        ══════════════════════════════════════ -->
+        <div class="tab-pane" id="tab6">
+            <div class="card">
+                <div class="section-title">Elektronische factuur</div>
+                <p class="text-sm text-gray-600 mb-4">Vanaf heden sturen we maandelijkse facturen per elektronische
+                    post. We vragen uw toestemming hiervoor.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label>Ouder van (naam kind)</label>
+                        <input type="text" id="fac_naam_kind" name="fac_naam_kind" placeholder="Automatisch ingevuld"/>
+                    </div>
+                    <div>
+                        <label>Klas</label>
+                        <input type="text" id="fac_klas" name="fac_klas" placeholder="Automatisch ingevuld"/>
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label>E-mailadres voor facturen</label>
+                        <input type="email" id="fac_email" name="fac_email" placeholder="Automatisch ingevuld"/>
+                    </div>
+                </div>
+                <div class="check-row mt-3">
+                    <input type="checkbox" id="akkoord_factuur" name="akkoord_factuur"/>
+                    <label for="akkoord_factuur">Ik ga akkoord dat ik alle facturen uitsluitend per elektronische post
+                        ontvang. Ik weet dat ik deze toestemming steeds kan wijzigen via <a
+                                href="mailto:secretariaat@schoolkruipuit.be" class="underline text-green-700">secretariaat@schoolkruipuit.be</a>.</label>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+                    <div>
+                        <label>Naam</label>
+                        <input type="text" id="fac_naam_ouder" name="fac_naam_ouder"
+                               placeholder="Automatisch ingevuld"/>
+                    </div>
+                    <div>
+                        <label>Handtekening</label>
+                        <div class="sig-wrap">
+                            <canvas class="sig-canvas empty" id="sig_tab5_fac" data-sig="sig_tab5_fac"></canvas>
+                            <span class="sig-placeholder" id="sig_tab5_fac_ph">✍ Teken hier</span>
+                        </div>
+                        <div class="sig-actions">
+                            <button type="button" class="sig-btn" onclick="clearSig('sig_tab5_fac')">✕ Wissen</button>
+                            <span class="sig-badge" id="sig_tab5_fac_badge">✓ Ondertekend</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row justify-between gap-3 no-print">
+                <button type="button" onclick="switchTab('tab5')"
+                        class="px-6 py-2.5 rounded-lg border border-green-700 text-green-800 text-sm font-medium">←
+                    Vorige
+                </button>
+                <div class="flex gap-3">
+                    <button type="button" onclick="window.print()"
+                            class="px-6 py-2.5 rounded-lg border border-gray-400 text-gray-700 text-sm font-medium">🖨
+                        Afdrukken
+                    </button>
+                    <button type="submit"
+                            class="px-8 py-2.5 rounded-lg text-white text-sm font-semibold"
+                            style="background:var(--forest)">✅ Formulier voltooien
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <template>
         <!-- TAB 6 – Keuze levensbeschouwelijk vak -->
         <div class="tab-pane" id="tab6">
             <div class="card">
@@ -840,18 +868,9 @@
                         class="px-6 py-2.5 rounded-lg border border-green-700 text-green-800 text-sm font-medium">←
                     Vorige
                 </button>
-                <div class="flex gap-3">
-                    <button type="button" onclick="window.print()"
-                            class="px-6 py-2.5 rounded-lg border border-gray-400 text-gray-700 text-sm font-medium">🖨
-                        Afdrukken
-                    </button>
-                    <button type="submit"
-                            class="px-8 py-2.5 rounded-lg text-white text-sm font-semibold"
-                            style="background:var(--forest)">✅ Formulier voltooien
-                    </button>
-                </div>
             </div>
         </div>
+        </template>
 
     </form><!-- /main-form -->
 

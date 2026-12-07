@@ -55,11 +55,20 @@
 
     .school-header img {
         height: 18mm !important;
-        max-width: 45%;
+        max-width: 100%;
         object-fit: contain;
         object-position: left center;
         width: auto !important;
         margin: 0 !important;
+    }
+
+    .school-header .school-identity {
+        max-width: 45%;
+    }
+
+    .school-header .school-address {
+        font-size: 8pt;
+        margin: 1mm 0 0;
     }
 
     .school-header .max-w-4xl {
@@ -85,7 +94,8 @@
         font-weight: 700;
     }
 
-    .school-header #hdr-jaar {
+    .school-header #hdr-jaar,
+    .school-header #hdr-stamboeknummer {
         color: #4a6355;
         font-size: 8pt;
         letter-spacing: .04em;
@@ -114,8 +124,7 @@
     #tab3,
     #tab4,
     #tab5,
-    #tab6,
-    #tab7 {
+    #tab6 {
         break-before: page;
         page-break-before: always;
     }
@@ -131,8 +140,7 @@
         page-break-inside: avoid;
     }
 
-    #tab5 > .card,
-    #tab7 > .card {
+    #tab5 > .card {
         break-inside: auto;
         page-break-inside: auto;
     }
@@ -273,7 +281,6 @@
     #tab2::before { content: "2 · Inschrijvingsfiche"; }
     #tab3::before { content: "3 · Medische fiche"; }
     #tab4::before { content: "4 · Buitenschoolse opvang"; }
-    #tab5::before { content: "5 · Factuur & Beeldmateriaal"; }
-    #tab6::before { content: "6 · Levensbeschouwing"; }
-    #tab7::before { content: "7 · Achtergrond kind"; }
+    #tab5::before { content: "5 · Beeldmateriaal"; }
+    #tab6::before { content: "6 · Factuur"; }
 }

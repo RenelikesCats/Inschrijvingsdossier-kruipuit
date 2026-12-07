@@ -18,7 +18,7 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
 // ──────────────────────────────────────
 const syncMap = {
     // Naam kind
-    naam_kind: ['f2_naam_kind', 'med_naam', 'opv_naam', 'fac_naam_kind', 'beeld_naam_kind', 'lev_naam_kind', 'gok_naam_kind'],
+    naam_kind: ['f2_naam_kind', 'med_naam', 'opv_naam', 'fac_naam_kind', 'beeld_naam_kind'],
     // Geboortedatum
     geboortedatum: ['f2_geboortedatum', 'opv_geboortedatum'],
     // Geboorteplaats
@@ -28,9 +28,7 @@ const syncMap = {
     // Naam ouder
     naam_ouder: ['f2_naam_ouder', 'med_ouder_naam', 'fac_naam_ouder', 'beeld_naam_ouder'],
     // Klas
-    klas: ['med_klas', 'opv_klas', 'fac_klas', 'gok_klas'],
-    // Rijksregisternummer leerling
-    rijksregister_kind: ['lev_rijksregister'],
+    klas: ['med_klas', 'opv_klas', 'fac_klas'],
     // Adres
     adres: ['opv_adres'],
     // Huisdokter
@@ -113,6 +111,13 @@ const schooljaar = new Date().getFullYear();
 document.getElementById('hdr-jaar').textContent = 'Schooljaar ' + schooljaar + '–' + (schooljaar + 1);
 document.getElementById('schooljaar').placeholder = schooljaar + '-' + (schooljaar + 1);
 
+function updateStamboeknummer() {
+    const value = document.getElementById('stamboeknummer').value.trim();
+    document.getElementById('hdr-stamboeknummer').textContent = 'Stamboeknummer: ' + (value || '—');
+}
+
+document.getElementById('stamboeknummer').addEventListener('input', updateStamboeknummer);
+
 // ──────────────────────────────────────
 // SIGNATURE PAD  (robust rewrite)
 // ──────────────────────────────────────
@@ -121,7 +126,7 @@ const sigStates = {}; // canvasId → { drawing, lastX, lastY, isEmpty, snapshot
 const allSigIds = [
     'sig_tab1', 'sig_tab2',
     'sig_tab3_ouder',
-    'sig_tab5_fac', 'sig_tab5_beeld', 'sig_tab6', 'sig_tab7'
+    'sig_tab5_fac', 'sig_tab5_beeld'
 ];
 
 // Ensure state object exists
