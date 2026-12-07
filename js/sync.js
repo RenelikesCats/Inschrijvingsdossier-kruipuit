@@ -24,8 +24,8 @@ const syncMap = {
     // Telefoon ouder1 + ouder2 → opvang tel (combined)
     tel_ouder1: [],
     tel_ouder2: [],
-    // Aanmeldingsdatum sync with ingang_datum for instapdatum hint
-    ingang_datum: ['instapdatum'],
+    // Aanmeldingsdatum
+    ingang_datum: ['aanmeldingsdatum'],
 };
 
 function flashField(el) {
