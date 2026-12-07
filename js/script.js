@@ -82,7 +82,7 @@ Object.keys(syncMap).forEach(sid => {
 // PROGRESS BAR
 // ──────────────────────────────────────
 function updateProgress() {
-    const fields = [...document.querySelectorAll('#main-form input:not([type=checkbox]):not([type=radio]), #main-form select, #main-form textarea')];
+    const fields = [...document.querySelectorAll('#main-form input:not([type=checkbox]):not([type=radio]):not([type=file]), #main-form select, #main-form textarea')];
     const radioGroups = new Map();
     document.querySelectorAll('#main-form input[type=radio]').forEach(field => {
         radioGroups.set(field.name, (radioGroups.get(field.name) || false) || field.checked);
@@ -117,6 +117,19 @@ function updateStamboeknummer() {
 }
 
 document.getElementById('stamboeknummer').addEventListener('input', updateStamboeknummer);
+
+const bijlageInput = document.getElementById('kopie_geb_bijlage');
+const verwijderBijlage = document.getElementById('verwijder_bijlage');
+
+function updateBijlageKnop() {
+    verwijderBijlage.hidden = bijlageInput.files.length === 0;
+}
+
+bijlageInput.addEventListener('change', updateBijlageKnop);
+verwijderBijlage.addEventListener('click', () => {
+    bijlageInput.value = '';
+    updateBijlageKnop();
+});
 
 // ──────────────────────────────────────
 // SIGNATURE PAD  (robust rewrite)

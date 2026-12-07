@@ -21,7 +21,7 @@ function restoreForm() {
         const session = JSON.parse(saved);
         Object.entries(session.fields || {}).forEach(([id, value]) => {
             const field = document.getElementById(id);
-            if (!field) return;
+            if (!field || field.type === 'file') return;
             if (field.type === 'checkbox' || field.type === 'radio') {
                 field.checked = Boolean(value);
             } else {
@@ -41,7 +41,7 @@ function saveForm() {
     try {
         const fields = {};
         form.querySelectorAll('input, textarea, select').forEach(field => {
-            if (!field.id) return;
+            if (!field.id || field.type === 'file') return;
             fields[field.id] = field.type === 'checkbox' || field.type === 'radio' ? field.checked : field.value;
         });
 
@@ -87,6 +87,7 @@ document.getElementById('restart-session').addEventListener('click', () => {
 
     resettingSession = true;
     form.reset();
+    updateBijlageKnop();
     allSigIds.forEach(clearSig);
     savedSignatures = {};
     resettingSession = false;

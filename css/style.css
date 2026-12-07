@@ -108,6 +108,50 @@ input:focus, textarea:focus, select:focus {
     background: #fff;
 }
 
+.attachment-input {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    color: var(--forest);
+    font-size: .9rem;
+}
+
+.attachment-input::file-selector-button {
+    padding: .5rem .85rem;
+    margin-right: .75rem;
+    border: 1px solid var(--moss);
+    border-radius: 8px;
+    background: var(--moss);
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+    transition: background .15s;
+}
+
+.attachment-input:hover::file-selector-button {
+    background: var(--forest);
+}
+
+.attachment-remove {
+    padding: .4rem .75rem;
+    border: 1px solid #e8b4b4;
+    border-radius: 8px;
+    background: #fff0f0;
+    color: #9b2c2c;
+    font-size: .85rem;
+    cursor: pointer;
+    transition: background .15s;
+}
+
+.attachment-remove:hover {
+    background: #ffe0e0;
+}
+
+.attachment-remove:focus-visible {
+    outline: 2px solid #9b2c2c;
+    outline-offset: 2px;
+}
+
 /* auto-filled highlight */
 input.autofilled, textarea.autofilled {
     border-color: var(--gold) !important;

@@ -143,6 +143,13 @@
                         <input type="checkbox" id="kopie_geb" name="kopie_geb"/>
                         <label for="kopie_geb">Ja, kopie van identiteitsbewijs of geboortebewijs bijgevoegd</label>
                     </div>
+                    <div class="mt-3 no-print">
+                        <label for="kopie_geb_bijlage">Kopie als bestand toevoegen (optioneel)</label>
+                        <input type="file" id="kopie_geb_bijlage" name="kopie_geb_bijlage" class="attachment-input"
+                               accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"/>
+                        <button type="button" id="verwijder_bijlage" class="attachment-remove mt-2" hidden>Bijlage verwijderen</button>
+                        <p class="text-xs text-gray-600 mt-2">Kies een pdf of afbeelding.</p>
+                    </div>
                 </div>
             </div>
 
@@ -697,180 +704,6 @@
                 </div>
             </div>
         </div>
-
-        <template>
-        <!-- TAB 6 – Keuze levensbeschouwelijk vak -->
-        <div class="tab-pane" id="tab6">
-            <div class="card">
-                <div class="section-title">Keuze levensbeschouwelijk vak of vrijstelling</div>
-                <h3> Waarvoor dient dit?</h3>
-                <p class="text-sm text-gray-600 mb-4 mt-4">
-                    Bij de eerste inschrijving van een leerling in een officiële lagere of secundaire school kiest u tussen een van de erkende godsdiensten of  niet-confessionele zedenleer. Die keuze kunt u bij het begin van elk schooljaar wijzigen. U vraagt dan
-                    vóór 30 juni voorafgaand aan het nieuwe schooljaar een nieuw formulier aan de directie. Als u er, op basis van uw religieuze of morele overtuiging , bezwaar tegen hebt dat de leerling een van de erkende godsdiensten of niet-confessionele zedenleer volgt, kunt u een vrijstelling aanvragen
-
-                </p>
-
-            </div>
-
-            <div class="card">
-                <div class="section-title">Gegevens leerling en school</div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label for="lev_naam_kind">Voor- en achternaam leerling</label>
-                        <input type="text" id="lev_naam_kind" name="lev_naam_kind" placeholder="Automatisch ingevuld"/>
-                    </div>
-                    <div>
-                        <label for="lev_rijksregister">Rijksregisternummer leerling</label>
-                        <input type="text" id="lev_rijksregister" name="lev_rijksregister" placeholder="Automatisch ingevuld"/>
-                    </div>
-                    <div>
-                        <label for="lev_school">Naam school</label>
-                        <input type="text" id="lev_school" name="lev_school" value="GO! Basisschool De Kruipuit"/>
-                    </div>
-                    <div>
-                        <label for="lev_school_adres">Straat en nummer school</label>
-                        <input type="text" id="lev_school_adres" name="lev_school_adres"/>
-                    </div>
-                    <div>
-                        <label for="lev_school_gemeente">Postnummer en gemeente school</label>
-                        <input type="text" id="lev_school_gemeente" name="lev_school_gemeente"/>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card">
-                <fieldset>
-                    <legend class="section-title">Uw keuze</legend>
-                    <p class="text-sm text-gray-600 mb-4">Kies één mogelijkheid. De keuze geldt in principe voor de hele periode waarin de leerling in de school studeert.</p>
-                    <div class="check-row"><input type="radio" id="lev_anglicaans" name="lev_keuze" value="anglicaanse godsdienst"/><label for="lev_anglicaans">Anglicaanse godsdienst</label></div>
-                    <div class="check-row"><input type="radio" id="lev_islam" name="lev_keuze" value="islamitische godsdienst"/><label for="lev_islam">Islamitische godsdienst</label></div>
-                    <div class="check-row"><input type="radio" id="lev_israelitisch" name="lev_keuze" value="israëlitische godsdienst"/><label for="lev_israelitisch">Israëlitische godsdienst</label></div>
-                    <div class="check-row"><input type="radio" id="lev_orthodox" name="lev_keuze" value="orthodoxe godsdienst"/><label for="lev_orthodox">Orthodoxe godsdienst</label></div>
-                    <div class="check-row"><input type="radio" id="lev_zedenleer" name="lev_keuze" value="niet-confessionele zedenleer"/><label for="lev_zedenleer">Niet-confessionele zedenleer</label></div>
-                    <div class="check-row"><input type="radio" id="lev_katholiek" name="lev_keuze" value="rooms-katholieke godsdienst"/><label for="lev_katholiek">Rooms-katholieke godsdienst</label></div>
-                    <div class="check-row"><input type="radio" id="lev_protestants" name="lev_keuze" value="protestants-evangelische godsdienst"/><label for="lev_protestants">Protestants-evangelische godsdienst</label></div>
-                    <div class="check-row"><input type="radio" id="lev_vrijstelling" name="lev_keuze" value="vrijstelling"/><label for="lev_vrijstelling">Vrijstelling aanvragen</label></div>
-                </fieldset>
-            </div>
-
-            <div class="card">
-                <div class="section-title">Engagement bij een vrijstelling</div>
-                <p class="text-sm text-gray-600 mb-4">
-                    Bij een aanvraag voor vrijstelling bevestig ik dat de leerling de vrijgekomen lesuren op school
-                    gebruikt voor eigen ethische vorming, de ontwikkeling van een persoonlijke identiteit en
-                    levensovertuiging, met respect en verdraagzaamheid voor anderen en voor de rechten van de mens
-                    en van het kind.
-                </p>
-                <p class="text-sm text-gray-600">
-                    Ik aanvaard dat de directie en de klassenraad toezicht houden op de overeenstemming met de
-                    internationale en grondwettelijke beginselen over deze rechten. De vrijstelling betekent niet
-                    dat de leerling minder tijd op school doorbrengt of meer uren in andere vakken krijgt.
-                </p>
-            </div>
-
-            <div class="card">
-                <div class="section-title">Ondertekening</div>
-                <p class="text-sm text-gray-600 mb-4">In te vullen door een ouder, voogd, degene aan wie de leerling is toevertrouwd, of de meerderjarige leerling. Bij gedeeld ouderlijk gezag vertegenwoordigt de ondertekenende ouder beide ouders.</p>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div><label for="lev_naam_ondertekenaar">Voor- en achternaam ondertekenaar</label><input type="text" id="lev_naam_ondertekenaar" name="lev_naam_ondertekenaar"/></div>
-                    <div><label for="lev_datum">Datum</label><input type="date" id="lev_datum" name="lev_datum"/></div>
-                </div>
-                <div class="mt-4">
-                    <label>Handtekening</label>
-                    <div class="sig-wrap">
-                        <canvas class="sig-canvas empty" id="sig_tab6" data-sig="sig_tab6"></canvas>
-                        <span class="sig-placeholder" id="sig_tab6_ph">✍ Teken hier uw handtekening</span>
-                    </div>
-                    <div class="sig-actions">
-                        <button type="button" class="sig-btn" onclick="clearSig('sig_tab6')">✕ Wissen</button>
-                        <span class="sig-badge" id="sig_tab6_badge">✓ Ondertekend</span>
-                    </div>
-                </div>
-            </div>
-            <div class="flex justify-between no-print">
-                <button type="button" onclick="switchTab('tab5')" class="px-6 py-2.5 rounded-lg border border-green-700 text-green-800 text-sm font-medium">← Vorige</button>
-                <button type="button" onclick="switchTab('tab7')" class="px-6 py-2.5 rounded-lg text-white text-sm font-medium" style="background:var(--moss)">Volgende →</button>
-            </div>
-        </div>
-
-        <!-- TAB 7 – Vragenlijst achtergrond kind -->
-        <div class="tab-pane" id="tab7">
-            <div class="card">
-                <div class="section-title">Vragenlijst over de achtergrond van uw kind</div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div><label for="gok_naam_kind">Naam leerling</label><input type="text" id="gok_naam_kind" name="gok_naam_kind" placeholder="Automatisch ingevuld"/></div>
-                    <div><label for="gok_klas">Klas</label><input type="text" id="gok_klas" name="gok_klas" placeholder="Automatisch ingevuld"/></div>
-                </div>
-            </div>
-            <div class="card">
-                <div class="section-title">Taal die het kind meestal spreekt met vermelde personen</div>
-                <fieldset class="mb-4">
-                    <legend class="font-semibold text-sm text-gray-700">Met de moeder</legend>
-                    <div class="check-row"><input type="radio" id="gok_moeder_nl" name="gok_taal_moeder" value="Nederlands"/><label for="gok_moeder_nl">Nederlands</label></div>
-                    <div class="check-row"><input type="radio" id="gok_moeder_fr" name="gok_taal_moeder" value="Frans"/><label for="gok_moeder_fr">Frans</label></div>
-                    <div class="check-row"><input type="radio" id="gok_moeder_anders" name="gok_taal_moeder" value="andere taal"/><label for="gok_moeder_anders">Een andere taal</label></div>
-                    <div class="check-row"><input type="radio" id="gok_moeder_geen" name="gok_taal_moeder" value="geen contact of overleden"/><label for="gok_moeder_geen">Ik kan hierop niet antwoorden omdat de moeder geen contact heeft met het kind of overleden is.</label></div>
-                </fieldset>
-                <fieldset class="mb-4">
-                    <legend class="font-semibold text-sm text-gray-700">Met de vader</legend>
-                    <div class="check-row"><input type="radio" id="gok_vader_nl" name="gok_taal_vader" value="Nederlands"/><label for="gok_vader_nl">Nederlands</label></div>
-                    <div class="check-row"><input type="radio" id="gok_vader_fr" name="gok_taal_vader" value="Frans"/><label for="gok_vader_fr">Frans</label></div>
-                    <div class="check-row"><input type="radio" id="gok_vader_anders" name="gok_taal_vader" value="andere taal"/><label for="gok_vader_anders">Een andere taal</label></div>
-                    <div class="check-row"><input type="radio" id="gok_vader_geen" name="gok_taal_vader" value="geen contact of overleden"/><label for="gok_vader_geen">Ik kan hierop niet antwoorden omdat de vader geen contact heeft met het kind of overleden is.</label></div>
-                </fieldset>
-                <fieldset class="mb-4">
-                    <legend class="font-semibold text-sm text-gray-700">Met de broers of zussen</legend>
-                    <div class="check-row"><input type="radio" id="gok_broers_nl" name="gok_taal_broers" value="Nederlands"/><label for="gok_broers_nl">Nederlands</label></div>
-                    <div class="check-row"><input type="radio" id="gok_broers_fr" name="gok_taal_broers" value="Frans"/><label for="gok_broers_fr">Frans</label></div>
-                    <div class="check-row"><input type="radio" id="gok_broers_anders" name="gok_taal_broers" value="andere taal"/><label for="gok_broers_anders">Een andere taal</label></div>
-                    <div class="check-row"><input type="radio" id="gok_broers_geen" name="gok_taal_broers" value="geen contact of geen broers of zussen"/><label for="gok_broers_geen">Ik kan hierop niet antwoorden omdat de broers of zussen geen contact hebben met het kind of het kind geen broers of zussen heeft.</label></div>
-                </fieldset>
-                <fieldset>
-                    <legend class="font-semibold text-sm text-gray-700">Met de vrienden</legend>
-                    <div class="check-row"><input type="radio" id="gok_vrienden_nl" name="gok_taal_vrienden" value="Nederlands"/><label for="gok_vrienden_nl">Nederlands</label></div>
-                    <div class="check-row"><input type="radio" id="gok_vrienden_fr" name="gok_taal_vrienden" value="Frans"/><label for="gok_vrienden_fr">Frans</label></div>
-                    <div class="check-row"><input type="radio" id="gok_vrienden_anders" name="gok_taal_vrienden" value="andere taal"/><label for="gok_vrienden_anders">Een andere taal</label></div>
-                    <div class="check-row"><input type="radio" id="gok_vrienden_onbekend" name="gok_taal_vrienden" value="onbekend"/><label for="gok_vrienden_onbekend">Ik weet het niet.</label></div>
-                </fieldset>
-            </div>
-            <div class="card">
-                <fieldset>
-                    <legend class="section-title">Hoogst behaalde diploma of getuigschrift van de moeder</legend>
-                    <div class="check-row"><input type="radio" id="gok_diploma_geen" name="gok_diploma" value="lager onderwijs niet afgewerkt"/><label for="gok_diploma_geen">Lager onderwijs niet afgewerkt</label></div>
-                    <div class="check-row"><input type="radio" id="gok_diploma_lager" name="gok_diploma" value="lager onderwijs afgewerkt"/><label for="gok_diploma_lager">Lager onderwijs afgewerkt (gewoon of buitengewoon)</label></div>
-                    <div class="check-row"><input type="radio" id="gok_diploma_lager_sec" name="gok_diploma" value="lager secundair onderwijs afgewerkt"/><label for="gok_diploma_lager_sec">Lager secundair onderwijs afgewerkt, inclusief deeltijds beroepssecundair onderwijs of leertijd</label></div>
-                    <div class="check-row"><input type="radio" id="gok_diploma_hoger_sec" name="gok_diploma" value="hoger secundair onderwijs afgewerkt"/><label for="gok_diploma_hoger_sec">Hoger secundair onderwijs afgewerkt (buitengewoon secundair onderwijs komt hiervoor niet in aanmerking)</label></div>
-                    <div class="check-row"><input type="radio" id="gok_diploma_hoger" name="gok_diploma" value="hoger onderwijs afgewerkt"/><label for="gok_diploma_hoger">Hoger onderwijs afgewerkt (hogeschool of universiteit)</label></div>
-                </fieldset>
-            </div>
-            <div class="card">
-                <div class="section-title">Verklaring en ondertekening</div>
-                <p class="text-sm text-gray-600 mb-4">Ik bevestig op eer dat alle gegevens op dit formulier naar waarheid zijn ingevuld.</p>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div><label for="gok_naam_ondertekenaar">Voor- en familienaam</label><input type="text" id="gok_naam_ondertekenaar" name="gok_naam_ondertekenaar"/></div>
-                    <div><label for="gok_datum">Datum</label><input type="date" id="gok_datum" name="gok_datum"/></div>
-                </div>
-                <div class="mt-4">
-                    <label>Handtekening</label>
-                    <div class="sig-wrap">
-                        <canvas class="sig-canvas empty" id="sig_tab7" data-sig="sig_tab7"></canvas>
-                        <span class="sig-placeholder" id="sig_tab7_ph">✍ Teken hier uw handtekening</span>
-                    </div>
-                    <div class="sig-actions">
-                        <button type="button" class="sig-btn" onclick="clearSig('sig_tab7')">✕ Wissen</button>
-                        <span class="sig-badge" id="sig_tab7_badge">✓ Ondertekend</span>
-                    </div>
-                </div>
-                <p class="text-sm text-gray-600 mt-4">Uw gegevens worden vertrouwelijk behandeld. Neem contact op met de school voor inzage, verbetering of vragen over het gebruik van uw persoonsgegevens.</p>
-            </div>
-            <div class="flex flex-col sm:flex-row justify-between gap-3 no-print">
-                <button type="button" onclick="switchTab('tab6')"
-                        class="px-6 py-2.5 rounded-lg border border-green-700 text-green-800 text-sm font-medium">←
-                    Vorige
-                </button>
-            </div>
-        </div>
-        </template>
 
     </form><!-- /main-form -->
 
