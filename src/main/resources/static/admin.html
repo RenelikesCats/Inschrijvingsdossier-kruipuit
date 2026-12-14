@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Secretariaat | Inschrijvingen</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-page">
+<header class="admin-header">
+    <div class="admin-header-inner">
+        <a class="brand" href="/" aria-label="Naar het inschrijvingsformulier">
+            <img src="logo.png" alt="GO! Basisschool De Kruipuit">
+        </a>
+        <div class="header-label"><span class="header-dot"></span> Secretariaat</div>
+    </div>
+</header>
+
+<div class="admin-shell">
+    <div class="page-intro">
+        <p class="eyebrow">GO! Basisschool De Kruipuit <span aria-hidden="true">/</span> Secretariaat</p>
+        <h1>Inschrijvingen</h1>
+        <p>Een overzicht van alle inschrijvingsdossiers, op één plek.</p>
+    </div>
+
+    <main>
+        <section id="login-section" class="login-card" aria-labelledby="login-title">
+            <div class="login-heading">
+                <span class="section-icon" aria-hidden="true">&#128274;</span>
+                <div>
+                    <p class="eyebrow">Beveiligde omgeving</p>
+                    <h2 id="login-title">Welkom</h2>
+                </div>
+            </div>
+            <p class="section-description">Meld je aan om de inschrijvingen te beheren.</p>
+            <form id="login-form" class="login-form">
+                <label>Gebruikersnaam <input name="username" autocomplete="username" required></label>
+                <label>Wachtwoord <input name="password" type="password" autocomplete="current-password" required></label>
+                <button class="button button-primary login-button" type="submit">Aanmelden <span aria-hidden="true">→</span></button>
+            </form>
+            <p id="admin-message" class="feedback" role="status" aria-live="polite"></p>
+        </section>
+
+        <section id="dashboard" hidden aria-labelledby="dashboard-title">
+            <div class="overview-grid" aria-label="Overzicht dossiers">
+                <div class="overview-card"><span>Alle dossiers</span><strong id="total-count">0</strong><small>Ingediende inschrijvingen</small></div>
+                <div class="overview-card"><span>Te verwerken</span><strong id="pending-count">0</strong><small>Wachten op een stamboeknummer</small></div>
+                <div class="overview-card"><span>Afgehandeld</span><strong id="complete-count">0</strong><small>Met een stamboeknummer</small></div>
+            </div>
+            <div class="dashboard-card">
+                <div class="dashboard-heading">
+                    <div>
+                        <p class="eyebrow">Overzicht</p>
+                        <h2 id="dashboard-title">Inschrijvingsdossiers</h2>
+                        <p>Open een dossier om het te bekijken of te bewerken.</p>
+                    </div>
+                    <div class="admin-toolbar">
+                        <button class="button button-secondary" id="refresh-button" type="button">Vernieuwen</button>
+                        <button class="button button-quiet" id="logout-button" type="button">Afmelden</button>
+                    </div>
+                </div>
+                <p id="dashboard-message" class="dashboard-message" role="status" aria-live="polite"></p>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Ingediend</th><th>Leerling</th><th>Ouder / voogd</th><th>Status</th><th>Stamboeknummer</th><th><span class="visually-hidden">Actie</span></th></tr></thead>
+                        <tbody id="registrations"></tbody>
+                    </table>
+                </div>
+                <p id="empty-state" class="empty-state" hidden>Er zijn nog geen inschrijvingsdossiers.</p>
+            </div>
+        </section>
+    </main>
+    <footer class="admin-footer">GO! Basisschool De Kruipuit <span aria-hidden="true">·</span> Secretariaat</footer>
+</div>
+
+<dialog id="dossier-dialog" aria-labelledby="dossier-title">
+    <div class="dialog-heading">
+        <div>
+            <p class="eyebrow">Inschrijvingsdossier</p>
+            <h2 id="dossier-title">Dossier</h2>
+            <p id="dossier-status"></p>
+        </div>
+        <button class="button button-quiet" id="close-dialog" type="button">Sluiten <span aria-hidden="true">×</span></button>
+    </div>
+    <div class="dialog-actions no-print">
+        <button class="button button-primary" id="save-dossier" type="button">Wijzigingen opslaan</button>
+        <button class="button button-secondary" id="print-button" type="button">Afdrukken</button>
+        <button class="button button-danger" id="delete-dossier" type="button">Dossier verwijderen</button>
+    </div>
+    <p id="dossier-message" class="feedback" role="status" aria-live="polite"></p>
+    <section id="stamboek-section" class="registration-panel no-print" aria-label="Stamboeknummer">
+        <div>
+            <strong>Stamboeknummer</strong>
+            <p>Vul het nummer in om het dossier af te handelen. Alle formulierwijzigingen worden mee opgeslagen.</p>
+        </div>
+        <form id="stamboek-form" class="registration-row">
+            <label class="visually-hidden" for="stamboek-input">Stamboeknummer</label>
+            <input id="stamboek-input" name="stamboeknummer" maxlength="100" required placeholder="Stamboeknummer">
+            <button class="button button-secondary" type="submit">Opslaan en afhandelen</button>
+        </form>
+    </section>
+    <div class="attachment-actions">
+        <p id="attachment-link"></p>
+        <label id="remove-attachment-label" hidden><input id="remove-attachment" type="checkbox"> Bestaande bijlage verwijderen bij opslaan</label>
+    </div>
+    <iframe id="dossier-editor" title="Inschrijvingsformulier bewerken"></iframe>
+</dialog>
+<script src="js/admin.js" defer></script>
+</body>
+</html>
