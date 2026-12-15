@@ -1,4 +1,4 @@
-package be.schoolkruipuit.inschrijvingsdossierkruipuitfullstack.exception;
+package be.schoolkruipuit.inschrijvingsdossierkruipuit.exception;
 
 public class RegistrationNotFoundException extends RuntimeException {
     public RegistrationNotFoundException(Long id) {

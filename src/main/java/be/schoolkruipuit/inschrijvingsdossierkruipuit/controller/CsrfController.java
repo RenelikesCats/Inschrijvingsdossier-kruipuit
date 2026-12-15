@@ -1,4 +1,4 @@
-package be.schoolkruipuit.inschrijvingsdossierkruipuitfullstack.controller;
+package be.schoolkruipuit.inschrijvingsdossierkruipuit.controller;
 
 import org.springframework.security.web.csrf.CsrfToken;
 import org.springframework.web.bind.annotation.GetMapping;

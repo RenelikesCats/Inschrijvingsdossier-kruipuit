@@ -9,10 +9,10 @@
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>be.schoolkruipuit</groupId>
-    <artifactId>InschrijvingsDossier-Kruipuit-fullstack</artifactId>
+    <artifactId>Inschrijvingsdossier-Kruipuit</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>InschrijvingsDossier-Kruipuit-fullstack</name>
-    <description>InschrijvingsDossier-Kruipuit-fullstack</description>
+    <name>Inschrijvingsdossier-Kruipuit</name>
+    <description>Inschrijvingsdossier-Kruipuit</description>
     <url/>
     <licenses>
         <license/>

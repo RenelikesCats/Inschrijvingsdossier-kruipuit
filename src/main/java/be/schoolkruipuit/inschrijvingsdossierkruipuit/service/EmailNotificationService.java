@@ -1,6 +1,6 @@
-package be.schoolkruipuit.inschrijvingsdossierkruipuitfullstack.service;
+package be.schoolkruipuit.inschrijvingsdossierkruipuit.service;
 
-import be.schoolkruipuit.inschrijvingsdossierkruipuitfullstack.entity.Registration;
+import be.schoolkruipuit.inschrijvingsdossierkruipuit.entity.Registration;
 import org.springframework.beans.factory.annotation.Value;
 import jakarta.mail.MessagingException;
 import jakarta.mail.internet.MimeMessage;
@@ -51,7 +51,7 @@ public class EmailNotificationService {
 
     public void sendParentConfirmation(String recipient) {
         try {
-            String body = new ClassPathResource("mail/bevestiging.txt")
+            String html = new ClassPathResource("mail/bevestiging.html")
                     .getContentAsString(StandardCharsets.UTF_8);
             MimeMessage message = mailSender.createMimeMessage();
             MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
@@ -60,9 +60,7 @@ public class EmailNotificationService {
             }
             helper.setTo(recipient);
             helper.setSubject("Welkom bij GO! Basisschool De Kruipuit");
-            String html = new ClassPathResource("mail/bevestiging.html")
-                    .getContentAsString(StandardCharsets.UTF_8);
-            helper.setText(body, html);
+            helper.setText(html, true);
             for (String[] attachment : PARENT_ATTACHMENTS) {
                 helper.addAttachment(attachment[1], new ClassPathResource(attachment[0]));
             }

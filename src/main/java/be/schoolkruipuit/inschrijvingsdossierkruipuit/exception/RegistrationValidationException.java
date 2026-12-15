@@ -1,4 +1,4 @@
-package be.schoolkruipuit.inschrijvingsdossierkruipuitfullstack.exception;
+package be.schoolkruipuit.inschrijvingsdossierkruipuit.exception;
 
 import java.util.Map;
 

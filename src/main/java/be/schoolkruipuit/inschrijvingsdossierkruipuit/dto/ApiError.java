@@ -1,4 +1,4 @@
-package be.schoolkruipuit.inschrijvingsdossierkruipuitfullstack.dto;
+package be.schoolkruipuit.inschrijvingsdossierkruipuit.dto;
 
 import java.time.Instant;
 import java.util.Map;

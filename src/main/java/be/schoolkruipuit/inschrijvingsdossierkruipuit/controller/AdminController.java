@@ -1,10 +1,10 @@
-package be.schoolkruipuit.inschrijvingsdossierkruipuitfullstack.controller;
+package be.schoolkruipuit.inschrijvingsdossierkruipuit.controller;
 
-import be.schoolkruipuit.inschrijvingsdossierkruipuitfullstack.dto.RegistrationDetails;
-import be.schoolkruipuit.inschrijvingsdossierkruipuitfullstack.dto.RegistrationRequest;
-import be.schoolkruipuit.inschrijvingsdossierkruipuitfullstack.dto.StamboeknummerRequest;
-import be.schoolkruipuit.inschrijvingsdossierkruipuitfullstack.entity.Registration;
-import be.schoolkruipuit.inschrijvingsdossierkruipuitfullstack.service.RegistrationService;
+import be.schoolkruipuit.inschrijvingsdossierkruipuit.dto.RegistrationDetails;
+import be.schoolkruipuit.inschrijvingsdossierkruipuit.dto.RegistrationRequest;
+import be.schoolkruipuit.inschrijvingsdossierkruipuit.dto.StamboeknummerRequest;
+import be.schoolkruipuit.inschrijvingsdossierkruipuit.entity.Registration;
+import be.schoolkruipuit.inschrijvingsdossierkruipuit.service.RegistrationService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;

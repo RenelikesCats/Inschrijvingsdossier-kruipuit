@@ -1,6 +1,6 @@
-package be.schoolkruipuit.inschrijvingsdossierkruipuitfullstack.exception;
+package be.schoolkruipuit.inschrijvingsdossierkruipuit.exception;
 
-import be.schoolkruipuit.inschrijvingsdossierkruipuitfullstack.dto.ApiError;
+import be.schoolkruipuit.inschrijvingsdossierkruipuit.dto.ApiError;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;

@@ -1,12 +1,12 @@
-package be.schoolkruipuit.inschrijvingsdossierkruipuitfullstack.service;
+package be.schoolkruipuit.inschrijvingsdossierkruipuit.service;
 
-import be.schoolkruipuit.inschrijvingsdossierkruipuitfullstack.dto.RegistrationDetails;
-import be.schoolkruipuit.inschrijvingsdossierkruipuitfullstack.dto.RegistrationRequest;
-import be.schoolkruipuit.inschrijvingsdossierkruipuitfullstack.dto.RegistrationResponse;
-import be.schoolkruipuit.inschrijvingsdossierkruipuitfullstack.entity.Registration;
-import be.schoolkruipuit.inschrijvingsdossierkruipuitfullstack.exception.RegistrationNotFoundException;
-import be.schoolkruipuit.inschrijvingsdossierkruipuitfullstack.exception.RegistrationValidationException;
-import be.schoolkruipuit.inschrijvingsdossierkruipuitfullstack.repository.RegistrationRepository;
+import be.schoolkruipuit.inschrijvingsdossierkruipuit.dto.RegistrationDetails;
+import be.schoolkruipuit.inschrijvingsdossierkruipuit.dto.RegistrationRequest;
+import be.schoolkruipuit.inschrijvingsdossierkruipuit.dto.RegistrationResponse;
+import be.schoolkruipuit.inschrijvingsdossierkruipuit.entity.Registration;
+import be.schoolkruipuit.inschrijvingsdossierkruipuit.exception.RegistrationNotFoundException;
+import be.schoolkruipuit.inschrijvingsdossierkruipuit.exception.RegistrationValidationException;
+import be.schoolkruipuit.inschrijvingsdossierkruipuit.repository.RegistrationRepository;
 import tools.jackson.core.JacksonException;
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.ObjectMapper;

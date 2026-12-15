@@ -1,6 +1,6 @@
-package be.schoolkruipuit.inschrijvingsdossierkruipuitfullstack.entity;
+package be.schoolkruipuit.inschrijvingsdossierkruipuit.entity;
 
-import be.schoolkruipuit.inschrijvingsdossierkruipuitfullstack.domain.RegistrationStatus;
+import be.schoolkruipuit.inschrijvingsdossierkruipuit.domain.RegistrationStatus;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;

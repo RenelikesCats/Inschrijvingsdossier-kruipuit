@@ -1,4 +1,4 @@
-package be.schoolkruipuit.inschrijvingsdossierkruipuitfullstack.config;
+package be.schoolkruipuit.inschrijvingsdossierkruipuit.config;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;

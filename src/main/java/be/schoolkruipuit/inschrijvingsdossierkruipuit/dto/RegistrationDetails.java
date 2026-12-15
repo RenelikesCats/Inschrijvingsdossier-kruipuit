@@ -1,6 +1,6 @@
-package be.schoolkruipuit.inschrijvingsdossierkruipuitfullstack.dto;
+package be.schoolkruipuit.inschrijvingsdossierkruipuit.dto;
 
-import be.schoolkruipuit.inschrijvingsdossierkruipuitfullstack.domain.RegistrationStatus;
+import be.schoolkruipuit.inschrijvingsdossierkruipuit.domain.RegistrationStatus;
 
 import java.time.Instant;
 import java.util.Map;
