@@ -28,15 +28,13 @@ import java.util.regex.Pattern;
 public class RegistrationService {
     private static final Logger logger = LoggerFactory.getLogger(RegistrationService.class);
     private static final Pattern EMAIL_PATTERN = Pattern.compile("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$");
-    private static final Set<String> ALLOWED_ATTACHMENT_TYPES =
-            Set.of("application/pdf", "image/jpeg", "image/png");
+    private static final Set<String> ALLOWED_ATTACHMENT_TYPES = Set.of("application/pdf", "image/jpeg", "image/png");
 
     private final RegistrationRepository repository;
     private final ObjectMapper objectMapper;
     private final EmailNotificationService emailNotificationService;
 
-    public RegistrationService(RegistrationRepository repository, ObjectMapper objectMapper,
-                               EmailNotificationService emailNotificationService) {
+    public RegistrationService(RegistrationRepository repository, ObjectMapper objectMapper, EmailNotificationService emailNotificationService) {
         this.repository = repository;
         this.objectMapper = objectMapper;
         this.emailNotificationService = emailNotificationService;
@@ -51,11 +49,7 @@ public class RegistrationService {
         }
 
         boolean hasAttachment = attachment != null && !attachment.isEmpty();
-        Registration registration = repository.save(new Registration(
-                serializeForm(request),
-                hasAttachment ? attachmentName(attachment) : null,
-                hasAttachment ? attachment.getContentType() : null,
-                hasAttachment ? attachment.getBytes() : null));
+        Registration registration = repository.save(new Registration(serializeForm(request), hasAttachment ? attachmentName(attachment) : null, hasAttachment ? attachment.getContentType() : null, hasAttachment ? attachment.getBytes() : null));
 
         boolean notificationSent = false;
         String responseMessage = "Uw inschrijving werd ontvangen en staat te verwerken.";
@@ -64,13 +58,25 @@ public class RegistrationService {
             emailNotificationService.notifyNewRegistration(registration, childName);
             notificationSent = true;
         } catch (MailException | IllegalStateException exception) {
-            logger.error("Inschrijving {} is opgeslagen, maar de e-mailmelding kon niet worden verzonden.",
-                    registration.getId(), exception);
+            logger.error("Inschrijving {} is opgeslagen, maar de e-mailmelding kon niet worden verzonden.", registration.getId(), exception);
             responseMessage += " De melding aan het secretariaat kon niet worden verzonden; neem telefonisch contact op.";
         }
 
-        return new RegistrationResponse(registration.getId(), registration.getSubmittedAt(),
-                registration.getStatus(), notificationSent, responseMessage);
+        sendParentConfirmation(registration, request.fields());
+
+        return new RegistrationResponse(registration.getId(), registration.getSubmittedAt(), registration.getStatus(), notificationSent, responseMessage);
+    }
+
+    private void sendParentConfirmation(Registration registration, Map<String, Object> fields) {
+        String email = fieldValue(fields, "fac_email");
+        if (email.isBlank()) {
+            return;
+        }
+        try {
+            emailNotificationService.sendParentConfirmation(email);
+        } catch (MailException | IllegalStateException exception) {
+            logger.error("Inschrijving {} is opgeslagen, maar de bevestigingsmail naar de ouders kon niet worden verzonden.", registration.getId(), exception);
+        }
     }
 
     @Transactional(readOnly = true)
@@ -79,8 +85,7 @@ public class RegistrationService {
     }
 
     @Transactional
-    public RegistrationDetails update(Long id, RegistrationRequest request, MultipartFile attachment,
-                                      boolean removeAttachment, String stamboeknummer) throws IOException {
+    public RegistrationDetails update(Long id, RegistrationRequest request, MultipartFile attachment, boolean removeAttachment, String stamboeknummer) throws IOException {
         Registration registration = findById(id);
         Map<String, String> errors = validate(request);
         validateAttachment(attachment, errors);
@@ -153,7 +158,7 @@ public class RegistrationService {
         if (!(parentName instanceof String parentText) || parentText.isBlank()) {
             errors.put("naam_ouder", "Vul de naam van de ouder of voogd in.");
         }
-        for (String emailField : List.of("email_ouder1", "email_ouder2")) {
+        for (String emailField : List.of("email_ouder1", "email_ouder2", "fac_email")) {
             String email = fieldValue(request.fields(), emailField);
             if (!email.isBlank() && !EMAIL_PATTERN.matcher(email).matches()) {
                 errors.put(emailField, "Vul een geldig e-mailadres in.");
@@ -203,8 +208,7 @@ public class RegistrationService {
         }
         long base = Long.parseLong(digits.substring(0, 9));
         int check = Integer.parseInt(digits.substring(9));
-        return check == 97 - base % 97
-                || check == 97 - (Long.parseLong("2" + digits.substring(0, 9)) % 97);
+        return check == 97 - base % 97 || check == 97 - (Long.parseLong("2" + digits.substring(0, 9)) % 97);
     }
 
     private String fieldValue(Map<String, Object> fields, String name) {
@@ -214,15 +218,13 @@ public class RegistrationService {
 
     private RegistrationDetails toDetails(Registration registration) {
         try {
-            Map<String, Object> formData = objectMapper.readValue(
-                    registration.getFormData(), new TypeReference<>() {});
-            Map<String, Object> fields = objectMapper.convertValue(
-                    formData.getOrDefault("fields", Map.of()), new TypeReference<>() {});
-            Map<String, String> signatures = objectMapper.convertValue(
-                    formData.getOrDefault("signatures", Map.of()), new TypeReference<>() {});
-            return new RegistrationDetails(registration.getId(), registration.getSubmittedAt(),
-                    registration.getStatus(), registration.getStamboeknummer(), fields, signatures,
-                    registration.getAttachmentData() != null, registration.getAttachmentName());
+            Map<String, Object> formData = objectMapper.readValue(registration.getFormData(), new TypeReference<>() {
+            });
+            Map<String, Object> fields = objectMapper.convertValue(formData.getOrDefault("fields", Map.of()), new TypeReference<>() {
+            });
+            Map<String, String> signatures = objectMapper.convertValue(formData.getOrDefault("signatures", Map.of()), new TypeReference<>() {
+            });
+            return new RegistrationDetails(registration.getId(), registration.getSubmittedAt(), registration.getStatus(), registration.getStamboeknummer(), fields, signatures, registration.getAttachmentData() != null, registration.getAttachmentName());
         } catch (JacksonException exception) {
             throw new IllegalStateException("Een opgeslagen inschrijving kon niet worden gelezen.", exception);
         }
