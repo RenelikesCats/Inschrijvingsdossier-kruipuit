@@ -100,9 +100,10 @@ if (adminEditor) {
 }
 
 function setAdminStamboeknummer(stamboeknummer) {
-    const header = document.getElementById('hdr-stamboeknummer');
-    header.textContent = stamboeknummer ? `Stamboeknummer: ${stamboeknummer}` : '';
-    header.hidden = !stamboeknummer;
+    document.querySelectorAll('[data-stamboeknummer]').forEach(header => {
+        header.textContent = stamboeknummer ? `Stamboeknummer: ${stamboeknummer}` : '';
+        header.hidden = !stamboeknummer;
+    });
 }
 
 function loadAdminRegistration(registration) {
@@ -118,6 +119,7 @@ function loadAdminRegistration(registration) {
     setAdminStamboeknummer(registration.stamboeknummer);
     resettingSession = false;
     adminDirty = false;
+    clearValidationErrors();
     updateProgress();
     updateBijlageKnop();
     allSigIds.forEach(initSig);
@@ -125,13 +127,7 @@ function loadAdminRegistration(registration) {
 }
 
 function getAdminSubmission() {
-    const invalid = form.querySelector(':invalid');
-    if (invalid) {
-        const pane = invalid.closest('.tab-pane');
-        if (pane) window.switchTab(pane.id);
-        invalid.reportValidity();
-        return null;
-    }
+    if (!validateForm()) return null;
     saveForm(false);
     const fields = {};
     form.querySelectorAll('input, textarea, select').forEach(field => {
@@ -174,6 +170,7 @@ document.getElementById('restart-session').addEventListener('click', () => {
 
     resettingSession = true;
     form.reset();
+    clearValidationErrors();
     updateBijlageKnop();
     allSigIds.forEach(clearSig);
     savedSignatures = {};

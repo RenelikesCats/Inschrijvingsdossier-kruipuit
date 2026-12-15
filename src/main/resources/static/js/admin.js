@@ -197,6 +197,8 @@ async function saveDossier(complete = false) {
         const response = await adminFetch(`/api/admin/inschrijvingen/${registration.id}`, {method: 'PUT', body: data});
         const result = await response.json();
         if (!response.ok) {
+            setDossierBusy(false);
+            if (result.fields) editor.contentWindow.showServerValidationErrors(result.fields);
             const details = Object.values(result.fields || {}).join(' ');
             throw new Error([result.message, details].filter(Boolean).join(' ') || 'Opslaan is mislukt.');
         }

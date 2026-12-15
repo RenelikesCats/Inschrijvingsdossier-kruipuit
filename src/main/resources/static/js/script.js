@@ -42,7 +42,9 @@ function updateProgress() {
 // SET CURRENT YEAR IN HEADER
 // ──────────────────────────────────────
 const schooljaar = new Date().getFullYear();
-document.getElementById('hdr-jaar').textContent = 'Schooljaar ' + schooljaar + '–' + (schooljaar + 1);
+document.querySelectorAll('[data-school-year]').forEach(header => {
+    header.textContent = 'Schooljaar ' + schooljaar + '–' + (schooljaar + 1);
+});
 document.getElementById('schooljaar').placeholder = schooljaar + '-' + (schooljaar + 1);
 
 const bijlageInput = document.getElementById('kopie_geb_bijlage');
@@ -285,10 +287,7 @@ document.getElementById('main-form').addEventListener('submit', e => {
         window.parent.saveDossier();
         return;
     }
-    if (!e.currentTarget.checkValidity()) {
-        e.currentTarget.reportValidity();
-        return;
-    }
+    if (!validateForm()) return;
 
     submitRegistration(e.currentTarget);
 });

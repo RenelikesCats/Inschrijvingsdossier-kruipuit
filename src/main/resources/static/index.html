@@ -8,6 +8,7 @@
     <script src="js/sync.js" defer></script>
     <script src="js/script.js" defer></script>
     <script src="js/session.js" defer></script>
+    <script src="js/validation.js" defer></script>
     <script src="js/submit.js" defer></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/cleave.js/1.6.0/cleave.min.js"></script>
@@ -29,8 +30,8 @@
 
         <div class="mt-4 mb-4 flex gap-6 text-sm text-black-100">
             <span>📋 Inschrijvingsdossier</span>
-            <span id="hdr-jaar" class="opacity-70"></span>
-            <span id="hdr-stamboeknummer" hidden></span>
+            <span id="hdr-jaar" class="opacity-70" data-school-year></span>
+            <span id="hdr-stamboeknummer" data-stamboeknummer hidden></span>
         </div>
     </div>
 </header>
@@ -67,6 +68,7 @@
     </nav>
 
     <form id="main-form" autocomplete="off" novalidate>
+        <div id="submit-error" class="hidden mt-4 rounded-lg border border-red-300 bg-red-50 p-3 text-sm text-red-800 no-print" role="alert"></div>
 
         <!-- ══════════════════════════════════════
              TAB 1 – Verklaring ouders
@@ -167,6 +169,20 @@
              TAB 2 – Inschrijvingsfiche
         ══════════════════════════════════════ -->
         <div class="tab-pane" id="tab2">
+
+            <header class="school-header print-page-two-header" hidden aria-hidden="true">
+                <div class="max-w-4xl mx-auto">
+                    <div class="school-identity">
+                        <img src="logo.png" alt="" class="h-24" />
+                        <p class="school-address">Kruipuit 19A, 9991 Adegem</p>
+                    </div>
+                    <div class="mt-4 mb-4 flex gap-6 text-sm text-black-100">
+                        <span>📋 Inschrijvingsdossier</span>
+                        <span class="opacity-70" data-school-year></span>
+                        <span data-stamboeknummer hidden></span>
+                    </div>
+                </div>
+            </header>
 
             <div class="card">
                 <div class="section-title">Gegevens kind</div>
@@ -701,7 +717,6 @@
                     </button>
                 </div>
             </div>
-            <div id="submit-error" class="hidden mt-4 rounded-lg border border-red-300 bg-red-50 p-3 text-sm text-red-800" role="alert"></div>
         </div>
 
     </form><!-- /main-form -->

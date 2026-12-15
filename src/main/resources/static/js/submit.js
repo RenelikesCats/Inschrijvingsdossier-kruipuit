@@ -22,6 +22,7 @@ async function submitRegistration(form) {
         const result = await response.json().catch(() => ({}));
         if (!response.ok) {
             if (result.fields && Object.keys(result.fields).length > 0) {
+                showServerValidationErrors(result.fields);
                 errorBox.replaceChildren();
                 const summary = document.createElement('p');
                 summary.textContent = 'Controleer de volgende velden:';
@@ -29,7 +30,8 @@ async function submitRegistration(form) {
                 Object.entries(result.fields).forEach(([fieldId, message]) => {
                     const item = document.createElement('li');
                     const field = document.getElementById(fieldId);
-                    item.textContent = `${field?.labels?.[0]?.textContent?.trim() || fieldId}: ${message}`;
+                    const label = field?.labels?.[0] || field?.previousElementSibling;
+                    item.textContent = `${label?.tagName === 'LABEL' ? label.textContent.trim() : fieldId}: ${message}`;
                     list.append(item);
                 });
                 errorBox.append(summary, list);
