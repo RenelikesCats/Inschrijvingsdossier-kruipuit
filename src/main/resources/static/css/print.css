@@ -84,7 +84,7 @@
 
     .school-header .school-address {
         font-size: 8pt;
-        margin: 0;
+        text-align: center;
     }
 
     .school-header .max-w-4xl {
@@ -314,10 +314,27 @@
         margin-bottom: 1mm !important;
     }
 
-    #tab1::before { content: "1 · Verklaring ouders"; }
-    #tab2::before { content: "2 · Inschrijvingsfiche"; }
-    #tab3::before { content: "3 · Medische fiche"; }
-    #tab4::before { content: "4 · Buitenschoolse opvang"; }
-    #tab5::before { content: "5 · Beeldmateriaal"; }
-    #tab6::before { content: "6 · Factuur"; }
+    #tab1::before {
+        content: "1 · Verklaring ouders";
+    }
+
+    #tab2::before {
+        content: "2 · Inschrijvingsfiche";
+    }
+
+    #tab3::before {
+        content: "3 · Medische fiche";
+    }
+
+    #tab4::before {
+        content: "4 · Buitenschoolse opvang";
+    }
+
+    #tab5::before {
+        content: "5 · Beeldmateriaal";
+    }
+
+    #tab6::before {
+        content: "6 · Factuur";
+    }
 }
